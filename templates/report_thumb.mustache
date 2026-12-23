@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/report_thumb
+
+    One picture in the translation report.
+
+    Example context (json):
+    {"key": "abc", "thumb": "#", "full": "#", "caption": "Cow", "alt": "Cow", "filename": "cow.png", "showfilename": true, "checked": false}
+}}
+<li class="ct-thumb ct-tick {{#checked}}is-done{{/checked}} {{#ignored}}is-ignored{{/ignored}}">
+    <a href="{{full}}" target="_blank" rel="noopener" class="ct-thumb-img" title="{{#str}} report_openfull, local_plumglot, {{filename}} {{/str}}">
+        <img src="{{thumb}}" alt="{{alt}}" loading="lazy" decoding="async">
+    </a>
+    <span class="ct-tick-text ct-thumb-label"><input type="checkbox" hidden data-tick="{{key}}" {{#checked}}checked{{/checked}}>{{caption}}</span>
+    {{#showfilename}}<span class="ct-thumb-file" title="{{filename}}">{{filename}}</span>{{/showfilename}}
+    {{> local_plumglot/report_ignore}}
+</li>

@@ -1,0 +1,35 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/report_card
+
+    Small card about the translation report, shown in the block drawer of a translated course.
+
+    Example context (json):
+    {"ntranslated": 222, "total": 7, "done": 2, "left": 5, "alldone": false, "percent": 29, "url": "#"}
+}}
+<div class="local-plumglot-card">
+    <p class="small mb-2">{{#str}} card_translated, local_plumglot, {{ntranslated}} {{/str}}</p>
+    {{#alldone}}<p class="small text-success mb-2">✓ {{#str}} card_alldone, local_plumglot {{/str}}</p>{{/alldone}}
+    {{^alldone}}
+        <p class="small mb-1">{{#oneleft}}{{#str}} card_left1, local_plumglot {{/str}}{{/oneleft}}{{^oneleft}}{{#str}} card_left, local_plumglot, {{left}} {{/str}}{{/oneleft}}</p>
+        <div class="progress mb-2" style="height: 6px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: {{percent}}%" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100"></div>
+        </div>
+    {{/alldone}}
+    <a href="{{url}}" class="btn btn-sm btn-outline-primary">{{^alldone}}{{#str}} card_open, local_plumglot {{/str}}{{/alldone}}{{#alldone}}{{#str}} card_openreport, local_plumglot {{/str}}{{/alldone}}</a>
+</div>

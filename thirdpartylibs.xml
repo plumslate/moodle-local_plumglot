@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>semantics/bundled.json</location>
+    <name>H5P content type semantics</name>
+    <description>The semantics.json files of common H5P content types, used to find translatable texts when a package does not include them.</description>
+    <license>MIT</license>
+    <licenseversion></licenseversion>
+    <version>various</version>
+    <repository>https://github.com/h5p</repository>
+    <copyrights>
+      <copyright>Joubel AS and the authors of each H5P content type</copyright>
+    </copyrights>
+  </library>
+</libraries>

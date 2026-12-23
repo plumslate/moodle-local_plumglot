@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/review_item
+
+    One text on the review page: original, translation and what can be done with it.
+
+    Example context (json):
+    {"id": 1, "field": "Question", "source": "Password", "sourcehtml": "Password", "target": "Passwort", "status": "ok", "rows": 2}
+}}
+<div class="ct-item {{#needscheck}}needs-check{{/needscheck}} {{#edited}}is-edited{{/edited}}" data-region="item" data-id="{{id}}" data-status="{{status}}" data-max="{{max}}" data-toolong="{{#toolong}}1{{/toolong}}">
+    <div class="ct-field small text-muted">{{field}}</div>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="ct-label">{{#str}} original, local_plumglot {{/str}}</div>
+            <div class="ct-source {{#ishtml}}is-html{{/ishtml}}" data-raw="{{source}}">{{{sourcehtml}}}</div>
+        </div>
+        <div class="col-md-6">
+            <div class="ct-label d-flex justify-content-between">
+                <span>{{#str}} translation, local_plumglot {{/str}}</span>
+                <span class="ct-saved small" data-region="saved"></span>
+            </div>
+            {{#ishtml}}
+            <div class="ct-preview ct-source is-html" data-region="preview">{{{targethtml}}}</div>
+            <div data-region="richedit" hidden></div>
+            {{/ishtml}}
+            <textarea class="form-control ct-target" rows="{{rows}}" data-region="target" data-original="{{target}}" spellcheck="true" {{#ishtml}}hidden{{/ishtml}}>{{target}}</textarea>
+            <div class="ct-notes" data-region="notes">
+                {{#notes}}<div class="ct-note">⚠ {{.}}</div>{{/notes}}
+            </div>
+            <div class="ct-actions" data-region="actions">
+                {{#ishtml}}<button type="button" class="btn btn-sm btn-link px-0 me-3 mr-3" data-action="edit">✎ {{#str}} edittranslation, local_plumglot {{/str}}</button><button type="button" class="btn btn-sm btn-link px-0 me-3 mr-3" data-action="canceledit" hidden>{{#str}} cancel {{/str}}</button>{{/ishtml}}
+                <button type="button" class="btn btn-sm btn-outline-success" data-action="markok" {{^canmark}}hidden{{/canmark}}>✓ {{#str}} markok, local_plumglot {{/str}}</button>
+            </div>
+        </div>
+    </div>
+</div>

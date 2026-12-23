@@ -1,0 +1,32 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/report_ignore
+
+    Marks an item of the to-do list as done or takes it off the list, and puts it back.
+
+    Example context (json):
+    {"name": "password.png", "checked": false, "ticked": false, "ignored": false, "isdone": true}
+}}
+<span class="ct-do-group">
+    {{#isdone}}<button type="button" class="btn btn-sm btn-outline-success ct-do" data-when="open" data-action="done" {{#checked}}hidden{{/checked}} aria-label="{{#str}} report_tick, local_plumglot {{/str}}: {{name}}">✓ {{#str}} report_tick, local_plumglot {{/str}}</button>{{/isdone}}
+    <button type="button" class="btn btn-sm btn-outline-secondary ct-do" data-when="open" data-action="ignore" {{#checked}}hidden{{/checked}} aria-label="{{#str}} report_ignore, local_plumglot {{/str}}: {{name}}">{{#str}} report_ignore, local_plumglot {{/str}}</button>
+    <span class="ct-do-state text-success" data-when="done" {{^ticked}}hidden{{/ticked}}>✓ {{#str}} report_isdone, local_plumglot {{/str}}</span>
+    <button type="button" class="btn btn-sm btn-link ct-do" data-when="done" data-action="putback" {{^ticked}}hidden{{/ticked}} aria-label="{{#str}} report_undo, local_plumglot {{/str}}: {{name}}">{{#str}} report_undo, local_plumglot {{/str}}</button>
+    <span class="ct-do-state text-muted" data-when="ignored" {{^ignored}}hidden{{/ignored}}>{{#str}} report_isignored, local_plumglot {{/str}}</span>
+    <button type="button" class="btn btn-sm btn-link ct-do" data-when="ignored" data-action="putback" {{^ignored}}hidden{{/ignored}} aria-label="{{#str}} report_putback, local_plumglot {{/str}}: {{name}}">{{#str}} report_putback, local_plumglot {{/str}}</button>
+</span>

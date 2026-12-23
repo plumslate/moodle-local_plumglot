@@ -1,0 +1,64 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/costsummary
+
+    Use of the AI service per original course, on the list of all translations.
+
+    Example context (json):
+    {"hascourses": true, "courses": [{"course": "Online safety", "n": 2, "requests": "4", "in": "8,790", "out": "3,940", "cost": "0.01 USD", "unknown": 0}],
+     "total": {"requests": "4", "in": "8,790", "out": "3,940", "cost": "0.01 USD"}, "csvurl": "#", "hasprices": true, "settingsurl": "#"}
+}}
+{{#hascourses}}
+<section class="ct-costsummary mb-4" aria-labelledby="ct-costsummary-title">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+        <h3 class="h5 mb-0" id="ct-costsummary-title">{{#str}} costs_bycourse, local_plumglot {{/str}}</h3>
+        <a href="{{csvurl}}" class="btn btn-sm btn-outline-secondary">{{#str}} costs_csv, local_plumglot {{/str}}</a>
+    </div>
+    <table class="table table-sm generaltable">
+        <thead><tr>
+            <th scope="col">{{#str}} job_course, local_plumglot {{/str}}</th>
+            <th scope="col" class="text-end text-right">{{#str}} costs_translations, local_plumglot {{/str}}</th>
+            <th scope="col" class="text-end text-right">{{#str}} costs_requestsshort, local_plumglot {{/str}}</th>
+            <th scope="col" class="text-end text-right">{{#str}} costs_in, local_plumglot {{/str}}</th>
+            <th scope="col" class="text-end text-right">{{#str}} costs_out, local_plumglot {{/str}}</th>
+            <th scope="col" class="text-end text-right">{{#str}} costs_cost, local_plumglot {{/str}}</th>
+        </tr></thead>
+        <tbody>
+            {{#courses}}
+            <tr>
+                <td>{{course}}{{#unknown}} <span class="small text-muted">({{#str}} costs_unknownjobs, local_plumglot, {{unknown}} {{/str}})</span>{{/unknown}}</td>
+                <td class="text-end text-right">{{n}}</td>
+                <td class="text-end text-right">{{requests}}</td>
+                <td class="text-end text-right">{{in}}</td>
+                <td class="text-end text-right">{{out}}</td>
+                <td class="text-end text-right text-nowrap">{{cost}}</td>
+            </tr>
+            {{/courses}}
+        </tbody>
+        <tfoot><tr class="fw-bold font-weight-bold">
+            <th scope="row">{{#str}} costs_total, local_plumglot {{/str}}</th><td></td>
+            <td class="text-end text-right">{{total.requests}}</td>
+            <td class="text-end text-right">{{total.in}}</td>
+            <td class="text-end text-right">{{total.out}}</td>
+            <td class="text-end text-right text-nowrap">{{total.cost}}</td>
+        </tr></tfoot>
+    </table>
+    <p class="small text-muted">{{#str}} costs_summarynote, local_plumglot {{/str}}
+        {{^hasprices}}<a href="{{settingsurl}}">{{#str}} costs_setprices, local_plumglot {{/str}}</a>{{/hasprices}}</p>
+</section>
+{{/hascourses}}

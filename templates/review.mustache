@@ -1,0 +1,139 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/review
+
+    Review page: original next to translation, grouped by part of the course.
+
+    Example context (json):
+    {"title": "Check translations", "subtitle": "Course → French", "areas": [], "check": 0}
+}}
+<div class="ct-review" data-region="ct-review" data-jobid="{{jobid}}">
+    <h2 class="mb-1">{{title}}</h2>
+    <p class="text-muted mb-3">{{subtitle}}</p>
+
+    {{#failed}}
+    <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between" role="alert">
+        <span class="me-3 mr-3">{{#onefailed}}{{#str}} failedtexts1, local_plumglot {{/str}}{{/onefailed}}{{^onefailed}}{{#str}} failedtexts, local_plumglot, {{failed}} {{/str}}{{/onefailed}}</span>
+        <form method="post" action="{{retryfailedurl}}" class="mb-0"><button type="submit" class="btn btn-warning">{{#str}} retryfailed, local_plumglot {{/str}}</button></form>
+    </div>
+    {{/failed}}
+
+    <section class="ct-focus card mb-4" data-region="focus" hidden aria-labelledby="ct-focus-title" tabindex="-1">
+        <div class="card-body">
+            <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
+                <h3 class="h5 mb-0" id="ct-focus-title"><span data-region="focusprogress" aria-live="polite">{{#str}} focus_title, local_plumglot {{/str}}</span></h3>
+                <button type="button" class="btn btn-link btn-sm px-0" data-action="focusclose">{{#str}} focus_showall, local_plumglot {{/str}}</button>
+            </div>
+            <div class="progress ct-focus-bar mb-3" aria-hidden="true"><div class="progress-bar" data-region="focusbar" style="width: 0"></div></div>
+            <div data-region="focusitem">
+                <div class="small text-muted mb-1"><span class="fw-bold font-weight-bold" data-region="focusarea"></span> · <span data-region="focusfield"></span></div>
+                <div class="ct-focus-why alert alert-warning py-2 mb-3" data-region="focuswhy" role="status"></div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <div class="ct-label">{{#str}} original, local_plumglot {{/str}}</div>
+                        <div class="ct-source is-html" data-region="focussource"></div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="ct-label">{{#str}} translation, local_plumglot {{/str}}</div>
+                        <div class="ct-source is-html" data-region="focustarget"></div>
+                        <div data-region="focusedit" hidden></div>
+                    </div>
+                </div>
+                <div class="ct-buttons ct-focus-actions">
+                    <button type="button" class="btn btn-success" data-action="focusok" title="{{#str}} shortcut, local_plumglot, G {{/str}}">✓ <span data-region="focusoklabel">{{#str}} focus_ok, local_plumglot {{/str}}</span></button>
+                    <button type="button" class="btn btn-outline-primary" data-action="focusedit" title="{{#str}} shortcut, local_plumglot, E {{/str}}">✎ {{#str}} focus_edit, local_plumglot {{/str}}</button>
+                    <button type="button" class="btn btn-primary" data-action="focussave" hidden title="{{#str}} shortcut, local_plumglot, Ctrl+Enter {{/str}}">{{#str}} focus_save, local_plumglot {{/str}}</button>
+                    <button type="button" class="btn btn-outline-secondary" data-action="focuscancel" hidden title="{{#str}} shortcut, local_plumglot, Esc {{/str}}">{{#str}} cancel {{/str}}</button>
+                    <button type="button" class="btn btn-outline-secondary" data-action="focusagain" title="{{#str}} shortcut, local_plumglot, T {{/str}}">↻ <span data-region="focusagainlabel">{{#str}} focus_again, local_plumglot {{/str}}</span></button>
+                    <button type="button" class="btn btn-link" data-action="focusskip" title="{{#str}} shortcut, local_plumglot, → {{/str}}">{{#str}} focus_skip, local_plumglot {{/str}}</button>
+                    <button type="button" class="btn btn-link" data-action="focusundo" hidden title="{{#str}} shortcut, local_plumglot, Z {{/str}}">↶ <span data-region="focusundolabel">{{#str}} focus_undo, local_plumglot {{/str}}</span></button>
+                </div>
+                <div class="ct-focus-same mt-3" data-region="focussame" hidden>
+                    <button type="button" class="btn btn-sm btn-link px-0" data-action="focusshowsame"></button>
+                    <div data-region="focussamelist" hidden>
+                        <ul class="small my-2" data-region="focussameitems"></ul>
+                        <button type="button" class="btn btn-sm btn-success" data-action="focusoksame"></button>
+                    </div>
+                </div>
+                <div class="ct-focus-foot d-flex flex-wrap align-items-center justify-content-between border-top pt-3 mt-3">
+                    <span class="text-muted small" data-region="focussaved" role="status"></span>
+                    <a href="{{overviewurl}}" class="btn btn-outline-secondary btn-sm">{{#str}} focus_finish, local_plumglot {{/str}}</a>
+                </div>
+            </div>
+            <div data-region="focusdone" hidden class="text-center py-3" tabindex="-1">
+                <p class="h5 mb-3" data-region="focusdonetext"></p>
+                <div class="ct-buttons justify-content-center">
+                    {{#build}}{{> local_plumglot/build_button}}{{/build}}
+                    <button type="button" class="btn btn-outline-primary btn-lg" data-action="focusskipped" hidden>{{#str}} focus_checkskipped, local_plumglot {{/str}}</button>
+                    <a href="{{overviewurl}}" class="btn btn-outline-secondary btn-lg">{{#str}} backtooverview, local_plumglot {{/str}}</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="ct-toolbar d-flex flex-wrap align-items-center mb-3">
+        <div class="btn-group me-3 mr-3 mb-2" role="group" data-region="filters">
+            <button type="button" class="btn btn-outline-secondary {{^check}}active{{/check}}" data-filter="all">{{#str}} filter_all, local_plumglot {{/str}}</button>
+            <button type="button" class="btn btn-outline-secondary {{#check}}active{{/check}}" data-filter="check">{{#str}} filter_check, local_plumglot {{/str}} <span class="badge bg-warning text-dark" data-count="check">{{check}}</span></button>
+            <button type="button" class="btn btn-outline-secondary" data-filter="edited">{{#str}} filter_edited, local_plumglot {{/str}}</button>
+        </div>
+        <button type="button" class="btn btn-warning me-3 mr-3 mb-2" data-action="focusopen" hidden>{{#str}} focus_start, local_plumglot {{/str}}</button>
+        <input type="search" class="form-control ct-search mb-2" data-region="search" placeholder="{{#str}} search, local_plumglot {{/str}} …">
+    </div>
+
+    <div data-region="areas">
+        {{#areas}}
+            <section class="ct-area card ct-card mb-3 {{#collapsed}}is-collapsed{{/collapsed}}" data-region="area">
+                <button type="button" class="card-header ct-area-toggle d-flex justify-content-between align-items-center w-100 text-start text-left"
+                        aria-expanded="{{^collapsed}}true{{/collapsed}}{{#collapsed}}false{{/collapsed}}" aria-controls="{{uid}}" data-action="toggle">
+                    <span class="d-flex align-items-center"><span class="ct-chevron" aria-hidden="true">›</span><h5 class="mb-0">{{area}}</h5>{{#experimental}}<span class="badge bg-warning text-dark ms-2 ml-2">{{#str}} experimental, local_plumglot {{/str}}</span>{{/experimental}}</span>
+                    <span class="ct-area-meta">
+                        <span class="badge bg-warning text-dark me-2 mr-2" title="{{#str}} filter_check, local_plumglot {{/str}}" data-region="areacheck" {{^hascheck}}hidden{{/hascheck}}>⚠ <span data-region="areacheckn">{{checkcount}}</span></span>
+                        <span class="text-muted small">{{#one}}{{#str}} ntext, local_plumglot {{/str}}{{/one}}{{^one}}{{#str}} ntexts, local_plumglot, {{n}} {{/str}}{{/one}}</span>
+                    </span>
+                </button>
+                <div class="card-body p-0" id="{{uid}}">
+                    {{#items}}{{> local_plumglot/review_item}}{{/items}}
+                    {{#hasui}}
+                    <details class="ct-ui" data-region="uigroup" {{#uiopen}}open{{/uiopen}}>
+                        <summary>{{#str}} review_ui, local_plumglot {{/str}} <span class="text-muted small">· {{#oneui}}{{#str}} ntext, local_plumglot {{/str}}{{/oneui}}{{^oneui}}{{#str}} ntexts, local_plumglot, {{nui}} {{/str}}{{/oneui}}</span></summary>
+                        {{#uiitems}}{{> local_plumglot/review_item}}{{/uiitems}}
+                    </details>
+                    {{/hasui}}
+                </div>
+            </section>
+        {{/areas}}
+        <p class="text-muted text-center py-4" data-region="empty" hidden>{{#str}} nomatches, local_plumglot {{/str}}</p>
+    </div>
+
+    <div class="ct-bottombar" data-region="bottombar">
+        <div class="ct-bottombar-inner">
+            <div data-region="checkleft" class="ct-checkleft">
+                <span class="is-left" {{^check}}hidden{{/check}}>⚠ {{#str}} filter_check, local_plumglot {{/str}}: <span data-count="check">{{check}}</span></span>
+                <span class="is-clear text-success" {{#check}}hidden{{/check}}{{^check}}{{^haschecked}}hidden{{/haschecked}}{{/check}}>✓ {{#str}} focus_done, local_plumglot {{/str}}</span>
+                <span class="is-untouched text-body" {{#check}}hidden{{/check}}{{^check}}{{#haschecked}}hidden{{/haschecked}}{{/check}}>{{#str}} review_noproblems, local_plumglot {{/str}}
+                    <span class="d-block small text-muted fw-normal font-weight-normal">{{#str}} review_noproblems_help, local_plumglot {{/str}}</span></span>
+                <span class="d-block small text-muted fw-normal font-weight-normal" data-region="barsaved" role="status"></span>
+            </div>
+            <div class="ct-buttons">
+                <a href="{{overviewurl}}" class="btn btn-link">{{#str}} backtooverview, local_plumglot {{/str}}</a>
+                {{#build}}{{> local_plumglot/build_button}}{{/build}}
+            </div>
+        </div>
+    </div>
+</div>

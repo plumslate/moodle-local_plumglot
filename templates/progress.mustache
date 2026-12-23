@@ -1,0 +1,132 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/progress
+
+    Progress of a translation job.
+
+    Example context (json):
+    {"title": "Translating", "status": "translating", "message": "Translating: 12 of 80 texts", "percent": 40,
+     "steps": [{"name": "Copy course", "number": 1, "done": true}], "running": true}
+}}
+<div class="ct-progress" data-region="ct-progress" data-jobid="{{id}}">
+    <h2 class="{{#original}}mb-1{{/original}}{{^original}}mb-4{{/original}}">{{title}}</h2>
+    {{#original}}<p class="text-muted mb-4">{{original}} → {{language}}</p>{{/original}}
+    {{#testmode}}
+        <div class="alert alert-info">{{#str}} testmodenotice, local_plumglot {{/str}}</div>
+    {{/testmode}}
+    <div class="card ct-card">
+        <div class="card-body ct-body">
+            <ol class="ct-steps" data-region="steps">
+                {{#steps}}
+                    <li class="ct-step {{#done}}is-done{{/done}} {{#current}}is-current{{/current}} {{#failed}}is-failed{{/failed}}" {{#current}}aria-current="step"{{/current}}>
+                        <span class="ct-step-dot">{{#done}}✓{{/done}}{{^done}}{{#failed}}!{{/failed}}{{^failed}}{{number}}{{/failed}}{{/done}}</span>
+                        <span class="ct-step-name">{{name}}</span>
+                    </li>
+                {{/steps}}
+            </ol>
+
+            {{#running}}
+            <div class="ct-status mt-4">
+                <div class="d-flex justify-content-between align-items-end mb-2">
+                    <div class="ct-message h5 mb-0 {{#waiting}}is-waiting{{/waiting}}" data-region="message" role="status">
+                        <span class="spinner-border spinner-border-sm text-primary me-2 mr-2" aria-hidden="true"></span>
+                        {{message}}
+                    </div>
+                    <div class="text-muted small" data-region="percent">{{percent}}%</div>
+                </div>
+                <div class="progress ct-bar" role="progressbar" aria-valuenow="{{percent}}" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar progress-bar-striped progress-bar-animated" data-region="bar" style="width: {{percent}}%"></div>
+                </div>
+            </div>
+            <div class="alert alert-warning small mt-3 mb-0" data-region="hint" {{^hint}}hidden{{/hint}}>{{hint}}</div>
+            <p class="text-muted small mt-3 mb-0">{{#str}} leavepage, local_plumglot {{/str}}</p>
+            {{/running}}
+
+            {{#isestimate}}
+                <div class="ct-now mt-4" data-region="estimate">
+                    <h3 class="h5 mb-1">{{#str}} estimate_title, local_plumglot {{/str}}</h3>
+                    {{#costs.est}}
+                    <p class="mb-1">{{summary}}{{#cost}} {{#str}} estimate_cost, local_plumglot, {{cost}} {{/str}}{{/cost}}</p>
+                    {{/costs.est}}
+                    <p class="text-muted mb-0">{{#str}} estimate_help, local_plumglot {{/str}}</p>
+                    {{#canmanage}}
+                    <div class="ct-buttons mt-3">
+                        <form method="post" action="{{starturl}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <button type="submit" class="btn btn-primary btn-lg">{{#str}} estimate_start, local_plumglot {{/str}}</button>
+                        </form>
+                        <form method="post" action="{{cancelurl}}">
+                            <input type="hidden" name="sesskey" value="{{sesskey}}">
+                            <button type="submit" class="btn btn-outline-secondary btn-lg">{{#str}} estimate_cancel, local_plumglot {{/str}}</button>
+                        </form>
+                    </div>
+                    {{/canmanage}}
+                </div>
+                {{#costs}}{{> local_plumglot/costs}}{{/costs}}
+            {{/isestimate}}
+            {{#isreview}}
+                <div class="ct-now mt-4 mb-3 {{^check}}is-clear{{/check}}">
+                    <h3 class="h5 mb-1">{{#str}} status_review, local_plumglot {{/str}}
+                        {{#manycheck}}{{#str}} review_check, local_plumglot, {{check}} {{/str}}{{/manycheck}}{{#onecheck}}{{#str}} review_check1, local_plumglot {{/str}}{{/onecheck}}{{^check}}{{#keptleft}}<span data-region="keptleft">{{#manykept}}{{#str}} review_kept, local_plumglot, {{keptleft}} {{/str}}{{/manykept}}{{#onekept}}{{#str}} review_kept1, local_plumglot {{/str}}{{/onekept}}</span>{{/keptleft}}{{^keptleft}}{{#str}} review_clear, local_plumglot {{/str}}{{/keptleft}}{{/check}}</h3>
+                    {{^isupdate}}<p class="mb-0">{{#check}}{{#str}} createnow_help, local_plumglot {{/str}}{{/check}}{{^check}}{{#keptleft}}{{#str}} createnow_help, local_plumglot {{/str}}{{/keptleft}}{{^keptleft}}{{#str}} createnow_clear, local_plumglot {{/str}}{{/keptleft}}{{/check}}</p>{{/isupdate}}
+                    {{#canmanage}}
+                    <div class="ct-buttons mt-3">
+                        {{#build}}{{> local_plumglot/build_button}}{{/build}}
+                        <a href="{{reviewurl}}" class="btn btn-outline-primary btn-lg">{{#manycheck}}{{#str}} checkfirst, local_plumglot, {{check}} {{/str}}{{/manycheck}}{{#onecheck}}{{#str}} checkfirst1, local_plumglot {{/str}}{{/onecheck}}{{^check}}{{#str}} reviewtitle, local_plumglot {{/str}}{{/check}}</a>
+                    </div>
+                    {{/canmanage}}
+                </div>
+                {{#report}}{{> local_plumglot/report}}{{/report}}
+                {{#costs.hasusage}}{{#costs}}{{> local_plumglot/costs}}{{/costs}}{{/costs.hasusage}}
+            {{/isreview}}
+            {{#isdone}}
+                {{#canmanage}}{{#changed}}
+                <div class="ct-now is-warning mt-4" data-region="pending">
+                    <h3 class="h5 mb-3">{{#onechanged}}{{#str}} pending1, local_plumglot {{/str}}{{/onechanged}}{{^onechanged}}{{#str}} pending, local_plumglot, {{changed}} {{/str}}{{/onechanged}}</h3>
+                    {{#build}}{{> local_plumglot/build_button}}{{/build}}
+                </div>
+                {{/changed}}{{/canmanage}}
+                <div class="ct-now mt-4 mb-3 {{^hasleft}}is-clear{{/hasleft}}">
+                    <h3 class="h5 mb-1">{{#str}} status_done, local_plumglot {{/str}}
+                        {{#hasleft}}<span data-region="nowleft" data-check="{{check}}">{{#oneleft}}{{#str}} now_finish_1, local_plumglot {{/str}}{{/oneleft}}{{^oneleft}}{{#str}} now_finish_n, local_plumglot, {{left}} {{/str}}{{/oneleft}}</span>{{/hasleft}}{{^hasleft}}{{#str}} now_finished, local_plumglot {{/str}}{{/hasleft}}</h3>
+                    <p class="mb-0">{{^coursevisible}}{{#str}} now_hidden, local_plumglot {{/str}} {{/coursevisible}}{{#hasleft}}{{#str}} now_finish_later, local_plumglot {{/str}}{{/hasleft}}</p>
+                    <div class="ct-buttons mt-3">
+                        <a href="{{newcourseurl}}" class="btn btn-primary btn-lg">{{#str}} opennewcourse, local_plumglot {{/str}}</a>
+                        {{#showurl}}{{^hasleft}}{{^coursevisible}}<button type="button" class="btn btn-outline-primary btn-lg" data-action="showcourse" data-url="{{showurl}}" data-confirm="{{showconfirm}}">{{#str}} showcourse, local_plumglot {{/str}}</button>{{/coursevisible}}{{/hasleft}}{{/showurl}}
+                        {{#canmanage}}<a href="{{reviewurl}}" class="btn btn-outline-primary btn-lg">{{#manycheck}}{{#str}} checktexts, local_plumglot, {{check}} {{/str}}{{/manycheck}}{{#onecheck}}{{#str}} checktexts1, local_plumglot {{/str}}{{/onecheck}}{{^check}}{{#str}} reviewtitle, local_plumglot {{/str}}{{/check}}</a>{{/canmanage}}
+                    </div>
+                </div>
+                {{#report}}{{> local_plumglot/report}}{{/report}}
+                {{#costs.hasusage}}{{#costs}}{{> local_plumglot/costs}}{{/costs}}{{/costs.hasusage}}
+                <p class="mt-3 mb-0"><a href="{{courseurl}}">{{#str}} backtocourse, local_plumglot {{/str}}</a></p>
+            {{/isdone}}
+            {{#isfailed}}
+                <div class="ct-now is-error mt-4" role="alert">
+                    <h3 class="h5 mb-1">{{message}}</h3>
+                    <p class="ct-error mb-0">{{error}}</p>
+                    {{#canreview}}<p class="mb-0 mt-1">{{#str}} failed_saved, local_plumglot {{/str}}</p>{{/canreview}}
+                    <div class="ct-buttons mt-3">
+                        {{#canmanage}}<a href="{{retryurl}}" class="btn btn-primary btn-lg">{{#str}} tryagain, local_plumglot {{/str}}</a>
+                        {{#canreview}}<a href="{{reviewurl}}" class="btn btn-outline-primary btn-lg">{{#str}} reviewtitle, local_plumglot {{/str}}</a>{{/canreview}}{{/canmanage}}
+                    </div>
+                </div>
+                <p class="mt-3 mb-0"><a href="{{courseurl}}">{{#str}} backtocourse, local_plumglot {{/str}}</a></p>
+            {{/isfailed}}
+        </div>
+    </div>
+</div>

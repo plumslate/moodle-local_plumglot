@@ -1,0 +1,84 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/start
+
+    Start page: form, summary of what gets translated, earlier translations.
+
+    Example context (json):
+    {"intro": "Make a copy…", "form": "<form></form>", "summary": [{"key": "h5p", "label": "3 H5P items"}],
+     "jobs": [], "hasjobs": false, "testmode": false, "unavailable": false}
+}}
+<div class="ct-start" data-region="plumglot-start" data-taken="{{takenjson}}">
+    <h2 class="mb-2">{{#str}} translatethiscourse, local_plumglot {{/str}}</h2>
+    <p class="lead text-muted mb-4 ct-intro">{{intro}}</p>
+    {{#unavailable}}
+        <div class="alert alert-warning" role="alert">
+            <p class="h5 mb-2">{{#str}} unavailable, local_plumglot {{/str}}</p>
+            {{#setupurl}}<a href="{{setupurl}}" class="btn btn-primary text-white">{{#str}} unavailable_setup, local_plumglot {{/str}}</a>{{/setupurl}}
+            {{^setupurl}}<p class="mb-0">{{#str}} unavailable_ask, local_plumglot {{/str}}</p>{{/setupurl}}
+        </div>
+    {{/unavailable}}
+    {{#testmode}}
+        <div class="alert alert-info">{{#str}} testmodenotice, local_plumglot {{/str}}</div>
+    {{/testmode}}
+    <div class="row">
+        {{^unavailable}}
+        <div class="col-lg-8 mb-4">
+            <div class="card ct-card">
+                <div class="card-body">
+                    {{{form}}}
+                </div>
+            </div>
+        </div>
+        {{/unavailable}}
+        <div class="col-lg-4">
+            {{^unavailable}}
+            <div class="card ct-card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">{{#str}} whatgetstranslated, local_plumglot {{/str}}</h5>
+                    <ul class="list-unstyled ct-summary mb-3">
+                        {{#summary}}
+                            <li class="ct-summary-{{key}}"><span class="ct-dot"></span><span class="ct-summary-n">{{count}}</span>{{label}}</li>
+                        {{/summary}}
+                    </ul>
+                    <p class="small text-muted mb-0">{{#str}} notincluded, local_plumglot {{/str}}</p>
+                </div>
+            </div>
+            {{/unavailable}}
+            <div class="card ct-card">
+                <div class="card-body">
+                    <h5 class="card-title">{{#str}} previoustranslations, local_plumglot {{/str}}</h5>
+                    {{#hasjobs}}
+                        <ul class="list-unstyled mb-0 ct-joblist">
+                            {{#jobs}}
+                                <li>
+                                    <a href="{{url}}" class="fw-bold font-weight-bold">{{language}}</a>
+                                    <span class="badge text-bg-{{badge}} badge-{{badge}} ms-1 ml-1">{{status}}</span>
+                                    <div class="small text-muted">{{name}} · {{started}}</div>
+                                </li>
+                            {{/jobs}}
+                        </ul>
+                    {{/hasjobs}}
+                    {{^hasjobs}}
+                        <p class="text-muted mb-0">{{#str}} nopreviousjobs, local_plumglot {{/str}}</p>
+                    {{/hasjobs}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

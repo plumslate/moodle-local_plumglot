@@ -1,0 +1,155 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/report
+
+    What was translated, what stays in the original language, and what the new course does not have.
+
+    Example context (json):
+    {"ntranslated": 192, "nareas": 25, "subtitlefiles": 1, "h5p": 3, "translated": [{"area": "Course", "n": 2}],
+     "haskept": true, "isdone": true, "hasmissingpart": true, "kept": [{"area": "Page: Passwords", "url": "#", "lines": ["Document: passwords.pdf"]}],
+     "hasmissing": true, "missing": [{"area": "Glossary: Terms", "url": "#", "text": "12 glossary entries", "manual": true}]}
+}}
+<div class="ct-report mt-4" data-region="report" data-jobid="{{jobid}}" data-before="{{^isdone}}1{{/isdone}}" id="ct-report">
+    <div class="d-flex justify-content-end mb-2">
+        <button type="button" class="btn btn-sm btn-outline-secondary" data-action="toggledone" hidden
+            data-showall="{{#str}} report_showall, local_plumglot {{/str}}" data-showleft="{{#str}} report_showleft, local_plumglot {{/str}}"></button>
+    </div>
+
+    {{#hasscorm}}
+    <details class="ct-report-part is-kept {{#scormfinished}}is-finished{{/scormfinished}}" {{#isdone}}{{^scormfinished}}open{{/scormfinished}}{{/isdone}}>
+        <summary>
+            <span class="ct-report-icon" aria-hidden="true" data-open="!"></span>
+            <span class="fw-bold font-weight-bold">{{#str}} report_scorm, local_plumglot {{/str}}</span>
+            <span class="badge bg-warning text-dark badge-warning ms-1 ml-1">{{#str}} experimental, local_plumglot {{/str}}</span>
+            <span class="text-muted ms-2 ml-2"><span data-region="progress">{{scormprogress}}</span></span>
+        </summary>
+        {{^isdone}}
+        <p class="small text-muted mb-2">{{#str}} report_scorm_before, local_plumglot {{/str}}</p>
+        <ul class="ct-report-list">{{#scorm}}<li><span class="fw-bold font-weight-bold">{{area}}</span></li>{{/scorm}}</ul>
+        {{/isdone}}
+        {{#isdone}}
+        <p class="small text-muted mb-2">{{#str}} report_scorm_help, local_plumglot {{/str}}</p>
+        <ul class="ct-report-list ct-ticks">
+            {{#scorm}}
+                <li class="ct-tick {{#checked}}is-done{{/checked}}">
+                    <span class="ct-tick-text"><input type="checkbox" hidden data-tick="{{key}}" {{#checked}}checked{{/checked}}>
+                        {{#url}}<a href="{{url}}" target="_blank">{{area}}</a>{{/url}}{{^url}}<span class="fw-bold font-weight-bold">{{area}}</span>{{/url}}</span>
+                    {{> local_plumglot/report_done}}
+                </li>
+            {{/scorm}}
+        </ul>
+        {{/isdone}}
+    </details>
+    {{/hasscorm}}
+
+    {{#haskept}}
+    <details class="ct-report-part is-kept {{#keptfinished}}is-finished{{/keptfinished}}" data-region="keptpart" {{#keptopen}}open{{/keptopen}}>
+        <summary>
+            <span class="ct-report-icon" aria-hidden="true" data-open="!"></span>
+            <span class="fw-bold font-weight-bold">{{#str}} report_kept, local_plumglot {{/str}}<span class="ct-while-open"> – {{#str}} report_kept_open, local_plumglot {{/str}}</span></span>
+            <span class="text-muted ms-2 ml-2"><span data-region="progress">{{keptprogress}}</span></span>
+        </summary>
+            <p class="small text-muted mb-2">{{#isdone}}{{#str}} report_kept_help, local_plumglot {{/str}}{{/isdone}}{{^isdone}}{{#str}} report_kept_before, local_plumglot {{/str}}{{/isdone}}</p>
+            <ul class="ct-report-list">
+                {{#kept}}
+                    <li data-region="place">
+                        {{#url}}<a href="{{url}}" target="_blank">{{area}}</a>{{/url}}{{^url}}<span class="fw-bold font-weight-bold">{{area}}</span>{{/url}}
+                        {{#editurl}}<a href="{{editurl}}" target="_blank" class="btn btn-sm btn-link py-0">✎ {{#str}} report_edit, local_plumglot {{/str}}</a>{{/editurl}}
+                        <button type="button" class="btn btn-sm btn-outline-secondary ct-ignoreplace" data-action="ignoreplace" {{^manyopen}}hidden{{/manyopen}}>{{#str}} report_ignorealln, local_plumglot, {{nopen}} {{/str}}</button>
+                        {{#lines.0}}<ul class="ct-ticks">{{#lines}}{{> local_plumglot/report_line}}{{/lines}}</ul>{{/lines.0}}
+                        {{#haslinks}}
+                            <div class="ct-group" data-region="linkgroup">
+                                <div class="small fw-bold font-weight-bold mt-1">{{#str}} report_links, local_plumglot {{/str}}</div>
+                                <ul class="ct-ticks">
+                                    {{#links}}
+                                        <li class="ct-tick {{#checked}}is-done{{/checked}} {{#ignored}}is-ignored{{/ignored}}">
+                                            <span class="ct-tick-text"><input type="checkbox" hidden data-tick="{{key}}" {{#checked}}checked{{/checked}}>
+                                            <a href="{{href}}" target="_blank" rel="noopener" title="{{href}}">{{short}}</a>
+                                            {{#sitelink}}<span class="badge text-bg-light badge-light ms-1 ml-1">{{#str}} report_sitelink, local_plumglot {{/str}}</span>{{/sitelink}}</span>
+                                            {{> local_plumglot/report_ignore}}
+                                        </li>
+                                    {{/links}}
+                                </ul>
+                            </div>
+                        {{/haslinks}}
+                        {{#hasimages}}
+                            <details class="ct-group ct-media" data-region="imagegroup" {{#openimages}}open{{/openimages}}>
+                                <summary class="small"><span class="fw-bold font-weight-bold">{{{imagesummary}}}</span></summary>
+                                <p class="small text-muted mb-1">{{#str}} report_images_help, local_plumglot {{/str}}</p>
+                                {{#manyimages}}<button type="button" class="btn btn-sm btn-outline-secondary mb-2" data-action="ignoreall">{{#str}} report_ignoreall, local_plumglot {{/str}}</button>{{/manyimages}}
+                                <ul class="ct-thumbs">
+                                    {{#images}}{{> local_plumglot/report_thumb}}{{/images}}
+                                </ul>
+                                {{#hasdeco}}
+                                <details class="ct-group ct-deco mt-2" data-region="decogroup">
+                                    <summary class="small text-muted">{{decosummary}}</summary>
+                                    <button type="button" class="btn btn-sm btn-outline-secondary mt-2" data-action="ignoreall">{{#str}} report_ignoreall, local_plumglot {{/str}}</button>
+                                    <ul class="ct-thumbs mt-2">
+                                        {{#decoimages}}{{> local_plumglot/report_thumb}}{{/decoimages}}
+                                    </ul>
+                                </details>
+                                {{/hasdeco}}
+                            </details>
+                        {{/hasimages}}
+                    </li>
+                {{/kept}}
+            </ul>
+    </details>
+    {{/haskept}}
+
+    {{#hasmissingpart}}
+    <details class="ct-report-part is-missing {{#hasmissing}}{{#missingfinished}}is-finished{{/missingfinished}}{{/hasmissing}}" {{#missingopen}}open{{/missingopen}}>
+        <summary>
+            <span class="ct-report-icon" aria-hidden="true" data-open="✕"></span>
+            <span class="fw-bold font-weight-bold">{{#str}} report_missing, local_plumglot {{/str}}</span>
+            <span class="text-muted ms-2 ml-2">{{#hasmissing}}<span data-region="progress">{{missingprogress}}</span>{{/hasmissing}}</span>
+        </summary>
+        {{#hasmissing}}
+            <p class="small text-muted mb-2">{{#str}} report_missing_help, local_plumglot {{/str}}</p>
+            <ul class="ct-report-list ct-ticks">
+                {{#missing}}
+                    <li class="ct-tick {{#checked}}is-done{{/checked}} {{#ignored}}is-ignored{{/ignored}}">
+                        <span class="ct-tick-text"><input type="checkbox" hidden data-tick="{{key}}" {{#checked}}checked{{/checked}}>
+                            {{#url}}<a href="{{url}}" target="_blank">{{area}}</a>{{/url}}{{^url}}<span class="fw-bold font-weight-bold">{{area}}</span>{{/url}}:
+                            {{text}}{{#manual}} <span class="badge text-bg-warning badge-warning">{{#str}} report_manual, local_plumglot {{/str}}</span>{{/manual}}</span>
+                        {{> local_plumglot/report_ignore}}
+                    </li>
+                {{/missing}}
+            </ul>
+        {{/hasmissing}}
+        {{#haslearnerdata}}
+            <p class="small text-muted mt-3 mb-1">{{#str}} report_learnerdata, local_plumglot {{/str}}</p>
+            <ul class="small text-muted mb-0">
+                {{#learnerdata}}<li>{{#url}}<a href="{{url}}" target="_blank">{{area}}</a>{{/url}}{{^url}}{{area}}{{/url}}: {{text}}</li>{{/learnerdata}}
+            </ul>
+        {{/haslearnerdata}}
+    </details>
+    {{/hasmissingpart}}
+
+    <details class="ct-report-part is-translated">
+        <summary>
+            <span class="ct-report-icon" aria-hidden="true" data-open="✓"></span>
+            <span class="fw-bold font-weight-bold">{{#str}} report_translated, local_plumglot {{/str}}</span>
+            <span class="text-muted ms-2 ml-2">{{#str}} report_translated_summary, local_plumglot, {"n": {{ntranslated}}, "areas": {{nareas}} } {{/str}}{{#subtitlefiles}} · {{#str}} report_subtitlefiles, local_plumglot, {{subtitlefiles}} {{/str}}{{/subtitlefiles}}{{#h5p}} · {{#str}} report_h5p, local_plumglot, {{h5p}} {{/str}}{{/h5p}}</span>
+        </summary>
+        {{#sharedquestions}}<p class="small text-muted mb-2">{{sharedquestions}}</p>{{/sharedquestions}}
+        <ul class="ct-report-list">
+            {{#translated}}<li>{{area}} <span class="text-muted">· {{#one}}{{#str}} ntext, local_plumglot {{/str}}{{/one}}{{^one}}{{#str}} ntexts, local_plumglot, {{n}} {{/str}}{{/one}}</span></li>{{/translated}}
+        </ul>
+    </details>
+</div>

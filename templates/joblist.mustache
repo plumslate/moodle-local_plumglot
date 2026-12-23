@@ -1,0 +1,59 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/joblist
+
+    Table of translation jobs.
+
+    Example context (json):
+    {"jobs": [], "hasjobs": false, "withcourse": true}
+}}
+{{#hasjobs}}
+<table class="table table-hover generaltable">
+    <thead>
+        <tr>
+            <th>{{#str}} job_course, local_plumglot {{/str}}</th>
+            <th>{{#str}} job_language, local_plumglot {{/str}}</th>
+            <th>{{#str}} newcourse, local_plumglot {{/str}}</th>
+            <th>{{#str}} job_status, local_plumglot {{/str}}</th>
+            <th>{{#str}} job_by, local_plumglot {{/str}}</th>
+            <th>{{#str}} job_started, local_plumglot {{/str}}</th>
+            <th class="text-end text-right">{{#str}} job_tokens, local_plumglot {{/str}}</th>
+            <th class="text-end text-right">{{#str}} costs_cost, local_plumglot {{/str}}</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#jobs}}
+        <tr>
+            <td>{{course}}</td>
+            <td>{{language}}</td>
+            <td>{{#newcourseurl}}<a href="{{newcourseurl}}">{{name}}</a>{{/newcourseurl}}{{^newcourseurl}}{{name}}{{/newcourseurl}}</td>
+            <td><span class="badge text-bg-{{badge}} badge-{{badge}}">{{status}}</span></td>
+            <td>{{by}}</td>
+            <td>{{started}}</td>
+            <td class="text-end text-right text-nowrap">{{tokens}}</td>
+            <td class="text-end text-right text-nowrap">{{cost}}</td>
+            <td><a href="{{url}}" class="btn btn-sm btn-outline-primary">{{#str}} job_open, local_plumglot {{/str}}</a></td>
+        </tr>
+        {{/jobs}}
+    </tbody>
+</table>
+{{/hasjobs}}
+{{^hasjobs}}
+<p class="text-muted">{{#str}} nopreviousjobs, local_plumglot {{/str}}</p>
+{{/hasjobs}}

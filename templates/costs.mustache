@@ -1,0 +1,57 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_plumglot/costs
+
+    Requests, tokens and cost of a translation, with the estimate made before it.
+
+    Example context (json):
+    {"hasestimate": true, "hasusage": true, "hasprices": true, "cansetprices": false,
+     "est": {"texts": "61", "words": "820", "requests": "3", "inrange": "1,400 – 2,500", "outrange": "500 – 1,100", "cost": "0.01 – 0.02 USD"},
+     "usage": {"requests": "3", "in": "1,812", "out": "702", "unreported": 0, "model": "gpt-4o-mini", "cost": "0.01 USD"} }
+}}
+<details class="ct-costs mt-3">
+    <summary class="text-muted">{{#hasusage}}{{#str}} costs_title, local_plumglot {{/str}}{{/hasusage}}{{^hasusage}}{{#str}} costs_show, local_plumglot {{/str}}{{/hasusage}}</summary>
+    <div class="mt-3">
+        <table class="table table-sm mb-2 ct-costs-table">
+            <thead><tr><th scope="col"></th><th scope="col" class="text-end text-right">{{#str}} costs_estimated, local_plumglot {{/str}}</th>
+                <th scope="col" class="text-end text-right">{{#str}} costs_used, local_plumglot {{/str}}</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">{{#str}} costs_requests, local_plumglot {{/str}}</th>
+                    <td class="text-end text-right">{{#hasestimate}}{{est.requests}}{{/hasestimate}}</td>
+                    <td class="text-end text-right">{{#hasusage}}{{usage.requests}}{{/hasusage}}</td></tr>
+                <tr><th scope="row">{{#str}} costs_in, local_plumglot {{/str}}</th>
+                    <td class="text-end text-right">{{#hasestimate}}{{est.inrange}}{{/hasestimate}}</td>
+                    <td class="text-end text-right">{{#hasusage}}{{#usage.in}}{{usage.in}}{{/usage.in}}{{^usage.in}}<span class="text-muted">{{#str}} costs_notreported, local_plumglot {{/str}}</span>{{/usage.in}}{{/hasusage}}</td></tr>
+                <tr><th scope="row">{{#str}} costs_out, local_plumglot {{/str}}</th>
+                    <td class="text-end text-right">{{#hasestimate}}{{est.outrange}}{{/hasestimate}}</td>
+                    <td class="text-end text-right">{{#hasusage}}{{#usage.out}}{{usage.out}}{{/usage.out}}{{^usage.out}}<span class="text-muted">{{#str}} costs_notreported, local_plumglot {{/str}}</span>{{/usage.out}}{{/hasusage}}</td></tr>
+                {{#hasprices}}
+                <tr class="fw-bold font-weight-bold"><th scope="row">{{#str}} costs_cost, local_plumglot {{/str}}</th>
+                    <td class="text-end text-right">{{#hasestimate}}{{est.cost}}{{/hasestimate}}</td>
+                    <td class="text-end text-right">{{#hasusage}}{{#usage.cost}}{{usage.cost}}{{/usage.cost}}{{^usage.cost}}<span class="text-muted fw-normal font-weight-normal">{{#str}} costs_notreported, local_plumglot {{/str}}</span>{{/usage.cost}}{{/hasusage}}</td></tr>
+                {{/hasprices}}
+            </tbody>
+        </table>
+        <p class="small text-muted mb-0">
+            {{#usage.model}}{{#str}} costs_model, local_plumglot, {{usage.model}} {{/str}} {{/usage.model}}
+            {{#usage.unreported}}{{#str}} costs_someunreported, local_plumglot, {{usage.unreported}} {{/str}} {{/usage.unreported}}
+            {{#cansetprices}}{{#str}} costs_noprices, local_plumglot {{/str}}{{/cansetprices}}
+            {{#hasprices}}{{#str}} costs_pricesnote, local_plumglot {{/str}}{{/hasprices}}
+        </p>
+    </div>
+</details>
